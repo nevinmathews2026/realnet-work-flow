@@ -1,0 +1,37 @@
+{
+  "overview": "RealNet Work Flow is a professional productivity dashboard with 26 fully working tools — notes, todos, Pomodoro, calendar, habits, GPA calculator, flashcards, formula saver, assignment tracker, scientific calculator, unit converter, QR code generator, password generator, stopwatch, JSON formatter, Base64 encoder, Markdown previewer, color picker, regex tester, Memory Recall quiz, Daily Journal, Kanban board, Word Counter, and Breathing exercises. Features Internet Identity login, per-user encrypted cloud storage synced across devices, dark/light/night themes, custom accent colors, drag-and-drop layout, saved workspaces, and favorites.",
+  "features": [
+    "26 fully functional productivity tools",
+    "Internet Identity secure login",
+    "Cloud storage per user synced across devices",
+    "Dark, Light, and Night themes with custom accent colors",
+    "Drag-and-drop dashboard layout",
+    "Saved workspaces (Study Setup, Coding Setup, etc.)",
+    "Favorites and pinning",
+    "User profile with photo upload",
+    "Daily Journal with mood tracking",
+    "Kanban board (To Do / In Progress / Done)",
+    "Breathing exercise tool with animated circle",
+    "Word Counter and Text Analyzer",
+    "Memory Recall quiz with spaced repetition",
+    "Spinning star logo",
+    "Made by Nevin"
+  ],
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "dashboard",
+    "notes",
+    "todo",
+    "pomodoro",
+    "calendar",
+    "habits",
+    "flashcards",
+    "kanban",
+    "journal",
+    "tools",
+    "student",
+    "developer"
+  ],
+  "last_updated": "2026-05-19T05:50:36.215Z"
+}

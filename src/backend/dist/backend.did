@@ -1,0 +1,222 @@
+type UserProfile = 
+ record {
+   name: text;
+   photoUrl: text;
+ };
+type UserPreferences = 
+ record {
+   accentColor: text;
+   activeWorkspace: opt text;
+   theme: Theme;
+   wallpaper: text;
+ };
+type ToolLayout = 
+ record {
+   h: nat;
+   toolId: text;
+   w: nat;
+   x: nat;
+   y: nat;
+ };
+type TodoPriority = 
+ variant {
+   high;
+   low;
+   medium;
+ };
+type Todo = 
+ record {
+   completed: bool;
+   createdAt: Timestamp;
+   dueDate: opt text;
+   id: Id;
+   priority: TodoPriority;
+   title: text;
+ };
+type Timestamp = int;
+type Theme = 
+ variant {
+   dark;
+   light;
+   night;
+ };
+type SavedWorkspace = 
+ record {
+   createdAt: Timestamp;
+   id: Id;
+   name: text;
+   toolLayout: vec ToolLayout;
+ };
+type QuizItem = 
+ record {
+   answer: text;
+   createdAt: Timestamp;
+   id: Id;
+   needsPractice: bool;
+   question: text;
+ };
+type PomodoroState = 
+ record {
+   completedSessions: nat;
+   settings: PomodoroSettings;
+ };
+type PomodoroSettings = 
+ record {
+   longBreakMinutes: nat;
+   sessionsBeforeLongBreak: nat;
+   shortBreakMinutes: nat;
+   workMinutes: nat;
+ };
+type Note = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   id: Id;
+   textColor: opt text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type KanbanCard = 
+ record {
+   column: text;
+   createdAt: int;
+   description: text;
+   id: text;
+   order: int;
+   title: text;
+ };
+type Id = nat;
+type Habit = 
+ record {
+   completions: vec text;
+   createdAt: Timestamp;
+   id: Id;
+   name: text;
+ };
+type GPAData = record {courses: vec Course;};
+type FormulaEntry = 
+ record {
+   createdAt: Timestamp;
+   formula: text;
+   id: Id;
+   subject: text;
+   title: text;
+ };
+type FlashcardDeck = 
+ record {
+   cards: vec Flashcard;
+   createdAt: Timestamp;
+   id: Id;
+   name: text;
+ };
+type Flashcard = 
+ record {
+   back: text;
+   front: text;
+   id: Id;
+ };
+type Favorites = vec text;
+type DailyJournal = 
+ record {
+   content: text;
+   createdAt: int;
+   date: text;
+   id: text;
+   mood: text;
+ };
+type Course = 
+ record {
+   credits: float64;
+   grade: float64;
+   id: Id;
+   name: text;
+ };
+type CalendarEvent = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   description: text;
+   id: Id;
+   time: text;
+   title: text;
+ };
+type AssignmentStatus = 
+ variant {
+   completed;
+   inProgress;
+   pending;
+ };
+type Assignment = 
+ record {
+   course: text;
+   createdAt: Timestamp;
+   dueDate: text;
+   id: Id;
+   status: AssignmentStatus;
+   title: text;
+ };
+service : {
+  addAssignment: (title: text, course: text, dueDate: text) -> (Assignment);
+  addCalendarEvent: (title: text, date: text, time: text, description:
+   text) -> (CalendarEvent);
+  addCourse: (name: text, grade: float64, credits: float64) -> (Course);
+  addFlashcard: (deckId: Id, front: text, back: text) -> (opt FlashcardDeck);
+  addFlashcardDeck: (name: text) -> (FlashcardDeck);
+  addFormula: (title: text, formula: text, subject: text) -> (FormulaEntry);
+  addHabit: (name: text) -> (Habit);
+  addJournal: (date: text, content: text, mood: text) -> (DailyJournal);
+  addKanbanCard: (title: text, description: text, column: text) ->
+   (KanbanCard);
+  addNote: (title: text, content: text, textColor: opt text) -> (Note);
+  addQuizItem: (question: text, answer: text) -> (QuizItem);
+  addSavedWorkspace: (name: text, toolLayout: vec ToolLayout) ->
+   (SavedWorkspace);
+  addTodo: (title: text, priority: TodoPriority, dueDate: opt text) -> (Todo);
+  deleteAssignment: (id: Id) -> (bool);
+  deleteCalendarEvent: (id: Id) -> (bool);
+  deleteCourse: (id: Id) -> (bool);
+  deleteFlashcardDeck: (id: Id) -> (bool);
+  deleteFormula: (id: Id) -> (bool);
+  deleteHabit: (id: Id) -> (bool);
+  deleteJournal: (id: text) -> (bool);
+  deleteKanbanCard: (id: text) -> (bool);
+  deleteNote: (id: Id) -> (bool);
+  deleteQuizItem: (id: Id) -> (bool);
+  deleteSavedWorkspace: (id: Id) -> (bool);
+  deleteTodo: (id: Id) -> (bool);
+  getFavorites: () -> (Favorites);
+  getGPAData: () -> (GPAData);
+  getMyPreferences: () -> (UserPreferences);
+  getMyProfile: () -> (UserProfile);
+  getPomodoroState: () -> (PomodoroState);
+  incrementPomodoroSession: () -> (nat);
+  listAssignments: () -> (vec Assignment);
+  listCalendarEvents: () -> (vec CalendarEvent);
+  listFlashcardDecks: () -> (vec FlashcardDeck);
+  listFormulas: () -> (vec FormulaEntry);
+  listHabits: () -> (vec Habit);
+  listJournals: () -> (vec DailyJournal);
+  listKanbanCards: () -> (vec KanbanCard);
+  listNotes: () -> (vec Note);
+  listQuizItems: () -> (vec QuizItem);
+  listSavedWorkspaces: () -> (vec SavedWorkspace);
+  listTodos: () -> (vec Todo);
+  markHabitCompletion: (id: Id, date: text) -> (bool);
+  markQuizResult: (id: Id, needsPractice: bool) -> (bool);
+  moveKanbanCard: (id: text, column: text) -> (opt KanbanCard);
+  resetPomodoroSessions: () -> ();
+  setFavorites: (toolIds: vec text) -> ();
+  setMyPreferences: (prefs: UserPreferences) -> ();
+  setMyProfile: (name: text, photoUrl: text) -> ();
+  toggleTodo: (id: Id) -> (bool);
+  updateAssignmentStatus: (id: Id, status: AssignmentStatus) ->
+   (opt Assignment);
+  updateCourse: (id: Id, name: text, grade: float64, credits: float64) ->
+   (opt Course);
+  updateJournal: (id: text, content: text, mood: text) -> (opt DailyJournal);
+  updateKanbanCard: (id: text, title: text, description: text) ->
+   (opt KanbanCard);
+  updateNote: (id: Id, title: text, content: text, textColor: opt text) ->
+   (opt Note);
+  updatePomodoroSettings: (settings: PomodoroSettings) -> (PomodoroState);
+}

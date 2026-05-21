@@ -1,0 +1,276 @@
+// Version: 3.0.0
+type AssignmentStatus__80961854 = {#completed; #inProgress; #pending};
+type Assignment__570419309 =
+  {
+    course : Text;
+    createdAt : Timestamp__301639476;
+    dueDate : Text;
+    id : Id__389469852;
+    status : AssignmentStatus__80961854;
+    title : Text
+  };
+type CalendarEvent__1034754361 =
+  {
+    createdAt : Timestamp__301639476;
+    date : Text;
+    description : Text;
+    id : Id__389469852;
+    time : Text;
+    title : Text
+  };
+type Course__333139804 =
+  {credits : Float; grade : Float; id : Id__389469852; name : Text};
+type DailyJournal__467013098 =
+  {content : Text; createdAt : Int; date : Text; id : Text; mood : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Favorites__163286694 = [Text];
+type FlashcardDeck__435585607 =
+  {
+    cards : [Flashcard__696325335];
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    name : Text
+  };
+type Flashcard__696325335 = {back : Text; front : Text; id : Id__389469852};
+type FormulaEntry__484954786 =
+  {
+    createdAt : Timestamp__301639476;
+    formula : Text;
+    id : Id__389469852;
+    subject : Text;
+    title : Text
+  };
+type Habit__150413661 =
+  {
+    completions : [Text];
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    name : Text
+  };
+type Id__389469852 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type KanbanCard__768404298 =
+  {
+    column : Text;
+    createdAt : Int;
+    description : Text;
+    id : Text;
+    order : Int;
+    title : Text
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Note__930253091 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    textColor : ?Text;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type OldAssignment__911180862 = Assignment__570419309;
+type OldCalendarEvent__948426092 = CalendarEvent__1034754361;
+type OldCourse__138436238 = Course__333139804;
+type OldDailyJournal__398713207 = DailyJournal__467013098;
+type OldFavorites__374735635 = Favorites__163286694;
+type OldFlashcardDeck__369720697 = FlashcardDeck__435585607;
+type OldFormulaEntry__607258342 = FormulaEntry__484954786;
+type OldHabit__322977483 = Habit__150413661;
+type OldKanbanCard__881029859 = KanbanCard__768404298;
+type OldNote__821963071 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type OldPomodoroState__229526984 = PomodoroState__777603022;
+type OldQuizItem__835742179 = QuizItem__825913822;
+type OldSavedWorkspace__256359608 = SavedWorkspace__766360361;
+type OldState__853343916 = {var nextId : Id__389469852};
+type OldTodo__309653575 = Todo__140212925;
+type OldUserPreferences__863043190 = UserPreferences__839394030;
+type OldUserProfile__416069324 = UserProfile__244945094;
+type PomodoroSettings__894962437 =
+  {
+    longBreakMinutes : Nat;
+    sessionsBeforeLongBreak : Nat;
+    shortBreakMinutes : Nat;
+    workMinutes : Nat
+  };
+type PomodoroState__777603022 =
+  {completedSessions : Nat; settings : PomodoroSettings__894962437};
+type QuizItem__825913822 =
+  {
+    answer : Text;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    needsPractice : Bool;
+    question : Text
+  };
+type SavedWorkspace__766360361 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    name : Text;
+    toolLayout : [ToolLayout__256933932]
+  };
+type Theme__16376764 = {#dark; #light; #night};
+type Timestamp__301639476 = Int;
+type TodoPriority__405610083 = {#high; #low; #medium};
+type Todo__140212925 =
+  {
+    completed : Bool;
+    createdAt : Timestamp__301639476;
+    dueDate : ?Text;
+    id : Id__389469852;
+    priority : TodoPriority__405610083;
+    title : Text
+  };
+type ToolLayout__256933932 =
+  {h : Nat; toolId : Text; w : Nat; x : Nat; y : Nat};
+type UserPreferences__839394030 =
+  {
+    accentColor : Text;
+    activeWorkspace : ?Text;
+    theme : Theme__16376764;
+    wallpaper : Text
+  };
+type UserProfile__244945094 = {name : Text; photoUrl : Text};
+actor ({
+  in assignments :
+    Map__605269027<Principal, List__415060402<OldAssignment__911180862>>;
+  in calendarEvents :
+    Map__605269027<Principal, List__415060402<OldCalendarEvent__948426092>>;
+  in courses :
+    Map__605269027<Principal, List__415060402<OldCourse__138436238>>;
+  in favorites : Map__605269027<Principal, OldFavorites__374735635>;
+  in flashcardDecks :
+    Map__605269027<Principal, List__415060402<OldFlashcardDeck__369720697>>;
+  in formulas :
+    Map__605269027<Principal, List__415060402<OldFormulaEntry__607258342>>;
+  in habits : Map__605269027<Principal, List__415060402<OldHabit__322977483>>;
+  in journals :
+    Map__605269027<Principal, List__415060402<OldDailyJournal__398713207>>;
+  in kanbanCards :
+    Map__605269027<Principal, List__415060402<OldKanbanCard__881029859>>;
+  in notes : Map__605269027<Principal, List__415060402<OldNote__821963071>>;
+  in pomodoroStates : Map__605269027<Principal, OldPomodoroState__229526984>;
+  in profiles : Map__605269027<Principal, OldUserProfile__416069324>;
+  in quizItems :
+    Map__605269027<Principal, List__415060402<OldQuizItem__835742179>>;
+  in savedWorkspaces :
+    Map__605269027<Principal, List__415060402<OldSavedWorkspace__256359608>>;
+  in state : OldState__853343916;
+  in todos : Map__605269027<Principal, List__415060402<OldTodo__309653575>>;
+  in userPreferences :
+    Map__605269027<Principal, OldUserPreferences__863043190>
+}, {
+  stable assignments :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<Assignment__570419309>>;
+      var size : Nat__490723111
+    };
+  stable calendarEvents :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<CalendarEvent__1034754361>>;
+      var size : Nat__490723111
+    };
+  stable courses :
+    {
+      var root : Node__46230540<Principal, List__415060402<Course__333139804>>;
+      var size : Nat__490723111
+    };
+  stable favorites :
+    {
+      var root : Node__46230540<Principal, Favorites__163286694>;
+      var size : Nat__490723111
+    };
+  stable flashcardDecks :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<FlashcardDeck__435585607>>;
+      var size : Nat__490723111
+    };
+  stable formulas :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<FormulaEntry__484954786>>;
+      var size : Nat__490723111
+    };
+  stable habits :
+    {
+      var root : Node__46230540<Principal, List__415060402<Habit__150413661>>;
+      var size : Nat__490723111
+    };
+  stable journals :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<DailyJournal__467013098>>;
+      var size : Nat__490723111
+    };
+  stable kanbanCards :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<KanbanCard__768404298>>;
+      var size : Nat__490723111
+    };
+  stable notes :
+    {
+      var root : Node__46230540<Principal, List__415060402<Note__930253091>>;
+      var size : Nat__490723111
+    };
+  stable pomodoroStates :
+    {
+      var root : Node__46230540<Principal, PomodoroState__777603022>;
+      var size : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__244945094>;
+      var size : Nat__490723111
+    };
+  stable quizItems :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<QuizItem__825913822>>;
+      var size : Nat__490723111
+    };
+  stable savedWorkspaces :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<SavedWorkspace__766360361>>;
+      var size : Nat__490723111
+    };
+  stable state : {var nextId : Id__389469852};
+  stable todos :
+    {
+      var root : Node__46230540<Principal, List__415060402<Todo__140212925>>;
+      var size : Nat__490723111
+    };
+  stable userPreferences :
+    {
+      var root : Node__46230540<Principal, UserPreferences__839394030>;
+      var size : Nat__490723111
+    }
+});
